@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1><%= title %></h1>
+  <a href="/students" class="btn">← Back</a>
+</div>
+
+<% if (errors.length > 0) { %>
+  <div class="alert alert-error">
+    <ul>
+      <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<div class="card">
+  <form action="<%= action %>" method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" value="<%= student.name || '' %>" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" value="<%= student.email || '' %>" required />
+      </div>
+
+      <div class="form-group">
+        <label for="rollNumber">Roll Number *</label>
+        <input type="text" id="rollNumber" name="rollNumber" value="<%= student.rollNumber || '' %>" required />
+      </div>
+
+      <div class="form-group">
+        <label for="course">Course *</label>
+        <select id="course" name="course" required>
+          <option value="">-- Select Course --</option>
+          <% ['Computer Science', 'Electronics', 'Mechanical', 'Civil', 'Business'].forEach(c => { %>
+            <option value="<%= c %>" <%= student.course === c ? 'selected' : '' %>><%= c %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="year">Year *</label>
+        <select id="year" name="year" required>
+          <option value="">-- Select Year --</option>
+          <% [1,2,3,4].forEach(y => { %>
+            <option value="<%= y %>" <%= Number(student.year) === y ? 'selected' : '' %>>Year <%= y %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="marks">Marks (0-100)</label>
+        <input type="number" id="marks" name="marks" min="0" max="100"
+               value="<%= student.marks !== undefined ? student.marks : 0 %>" />
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Student</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>
